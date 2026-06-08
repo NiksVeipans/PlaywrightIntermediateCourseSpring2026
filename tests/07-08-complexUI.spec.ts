@@ -5,6 +5,7 @@ import { WindowsPage } from '../pages/theInternetHerokuApp/WindowsPage';
 import { UploadPage } from '../pages/theInternetHerokuApp/UploadPage';
 import { DownloadPage } from '../pages/theInternetHerokuApp/DownloadPage';
 import { NestedFrames } from '../pages/theInternetHerokuApp/NestedFrames';
+import { IFramePage } from '../pages/theInternetHerokuApp/IFramePage';
 
 test.describe('JS Dialogs', () => {
 
@@ -65,7 +66,7 @@ test.describe('JS Dialogs', () => {
         await alertsPage.assertResult('You clicked: Cancel');
     });
 
-    test.only('JS Prompt Dialog - Input a value and validate it', async ({ page }) => {
+    test('JS Prompt Dialog - Insert a value and validate it', async ({ page }) => {
         const alertsPage = new AlertsPage(page);
 
         await alertsPage.goto();
@@ -142,6 +143,7 @@ test.describe('New Windows / Popups', () => {
 });
 
 test.describe('Nested frames and iFrames', () => {
+
     test('Nested frames', async ({ page }) => {
         const nestedFrames = new NestedFrames(page);
 
@@ -151,4 +153,15 @@ test.describe('Nested frames and iFrames', () => {
         await nestedFrames.assertFrameContains('frame-middle', 'MIDDLE');
         await nestedFrames.assertFrameContains('frame-right', 'RIGHT');
     });
+
+    test.only('iFrames - Insert a value and validate it', async ({ page }) => {
+        const iFramePage = new IFramePage(page);
+
+        await iFramePage.goto();
+
+        const text = 'Niks Playwright 2026';
+        await iFramePage.insertValueIntoIFrame(text);
+        await iFramePage.assertEditorContains(text);
+    });
+
 });
