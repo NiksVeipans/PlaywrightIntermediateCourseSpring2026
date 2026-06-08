@@ -1,4 +1,4 @@
-import { expect, Locator, Page } from "@playwright/test";
+import { expect, Locator, Page, Dialog } from "@playwright/test";
 import { BasePage } from "../BasePage";
 
 export class AlertsPage extends BasePage{
@@ -35,16 +35,15 @@ export class AlertsPage extends BasePage{
     }
 
     async assertDialogType(dialog: { type(): string}, expected: string) {
-        console.log(`---> Dialog type: ${dialog.type()}`);
         expect(dialog.type()).toBe(expected)
     }
 
     async assertDialogMessage(dialog: { message(): string}, expected: string) {
-        console.log(`---> Dialog message: ${dialog.message()}`);
         expect(dialog.message()).toBe(expected)
     }
 
     async assertResult(result: string) {
         await expect(this.result).toHaveText(result)
     }
+
 }

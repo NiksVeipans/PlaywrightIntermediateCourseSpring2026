@@ -46,7 +46,7 @@ test.describe('JS Dialogs', () => {
         await alertsPage.assertResult('You clicked: Ok');
     });
 
-    test.only('JS Confirm Dialog - Dismissing the dialog', async ({ page }) => {
+    test('JS Confirm Dialog - Dismissing the dialog', async ({ page }) => {
         const alertsPage = new AlertsPage(page);
 
         await alertsPage.goto();
@@ -63,6 +63,23 @@ test.describe('JS Dialogs', () => {
         await dialog.dismiss();
 
         await alertsPage.assertResult('You clicked: Cancel');
+    });
+
+    test.only('JS Prompt Dialog - Input a value and validate it', async ({ page }) => {
+        const alertsPage = new AlertsPage(page);
+
+        await alertsPage.goto();
+
+        const dialogPromise = page.waitForEvent('dialog');
+        alertsPage.clickPromptButton();
+        const dialog = await dialogPromise;
+
+        await alertsPage.assertDialogType(dialog, 'prompt');
+        await alertsPage.assertDialogMessage(dialog, 'I am a JS prompt');
+
+        const inputValue = 'Niks';
+        await dialog.accept(inputValue);
+        await alertsPage.assertResult(`You entered: ${inputValue}`);
     });
 
 });
